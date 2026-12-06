@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">SoneviewIR</string>
+    <string name="app_subtitle">Control infrarrojo para Soneview LCD-4000</string>
+
+    <string name="ir_missing_warning">⚠ SIN EMISOR INFRARROJO\nEste teléfono no reporta un emisor ConsumerIrManager. La app puede abrirse, pero no enviará comandos. Usa un teléfono con IR (por ejemplo, un Xiaomi compatible).</string>
+
+    <!-- Escáner -->
+    <string name="scanner_title">1 · ESCÁNER DE CÓDIGOS</string>
+    <string name="scanner_description">Se probarán 156 combinaciones NEC (13 Custom Codes × 12 comandos de Power), una cada 1,2 segundos. Cuando el televisor reaccione, pulsa «Detener / Guardar Código».</string>
+    <string name="scanner_placeholder">Custom: 0x----\nCmd: 0x--</string>
+    <string name="scanner_progress">Combinación %1$d de %2$d</string>
+    <string name="scanner_status_ready">Listo para escanear</string>
+    <string name="scanner_status_running">Escaneando… apunta el teléfono al televisor</string>
+    <string name="scanner_status_paused">Escaneo en pausa</string>
+    <string name="scanner_status_saved">Código guardado. Ya puedes usar el control remoto.</string>
+    <string name="scanner_status_no_ir">Sin emisor infrarrojo</string>
+    <string name="btn_start_scan">Iniciar Escaneo Automático</string>
+    <string name="btn_stop_save">Detener / Guardar Código</string>
+    <string name="btn_prev">◀ Anterior</string>
+    <string name="btn_next">Siguiente ▶</string>
+    <string name="saved_none">Aún no has guardado ningún Custom Code.</string>
+    <string name="saved_code_format">Código guardado: %1$s · Power %2$s</string>
+    <string name="saved_toast">Custom Code %1$s guardado · Power %2$s</string>
+
+    <!-- Control remoto -->
+    <string name="remote_title">2 · CONTROL REMOTO</string>
+    <string name="remote_hint">Guarda un Custom Code con el escáner para activar el control remoto.</string>
+    <string name="remote_hint_no_ir">Sin emisor infrarrojo no se pueden enviar comandos.</string>
+    <string name="remote_status_idle">Sin comandos enviados todavía.</string>
+    <string name="remote_sent">Enviado: %1$s · Cmd %2$s</string>
+    <string name="remote_remapped">%1$s ahora usa %2$s</string>
+    <string name="remote_save_first">Primero guarda un Custom Code con el escáner.</string>
+    <string name="remote_long_press_hint">Mantén pulsado un botón para ajustar su comando NEC.</string>
+
+    <string name="label_power">POWER</string>
+    <string name="label_mute">MUTE</string>
+    <string name="label_vol_up">VOL +</string>
+    <string name="label_vol_down">VOL -</string>
+    <string name="label_ch_up">CH +</string>
+    <string name="label_ch_down">CH -</string>
+    <string name="label_input">INPUT</string>
+    <string name="label_menu">MENU</string>
+    <string name="label_exit">EXIT</string>
+    <string name="label_ok">OK</string>
+    <string name="label_up">Arriba</string>
+    <string name="label_down">Abajo</string>
+    <string name="label_left">Izquierda</string>
+    <string name="label_right">Derecha</string>
+    <string name="symbol_up">▲</string>
+    <string name="symbol_down">▼</string>
+    <string name="symbol_left">◀</string>
+    <string name="symbol_right">▶</string>
+
+    <!-- Diálogo de ajuste -->
+    <string name="dialog_command_title">Comando NEC para %1$s</string>
+    <string name="dialog_command_message">Introduce el byte de comando en hexadecimal (00–FF).\nValor por defecto: %1$s</string>
+    <string name="dialog_command_invalid">Usa un valor entre 0x00 y 0xFF</string>
+    <string name="dialog_save">Guardar</string>
+    <string name="dialog_reset">Restablecer</string>
+    <string name="dialog_cancel">Cancelar</string>
+
+    <!-- Errores -->
+    <string name="no_ir_toast">Este teléfono no tiene emisor infrarrojo.</string>
+    <string name="transmit_error">No se pudo transmitir el IR: %1$s</string>
+</resources>
