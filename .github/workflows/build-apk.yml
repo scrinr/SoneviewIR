@@ -9,7 +9,7 @@ permissions:
 
 jobs:
   build:
-    name: Compilar SoneviewIR
+    name: Compilar SoneviewIR y Soneview Power
     runs-on: ubuntu-latest
 
     steps:
@@ -36,22 +36,33 @@ jobs:
       - name: Compilar APK debug y release
         run: ./gradlew assembleDebug assembleRelease --no-daemon --stacktrace
 
-      - name: Verificar firma del APK release
+      - name: Verificar firma de los APK release
         run: |
           SDK_DIR="${ANDROID_HOME:-${ANDROID_SDK_ROOT:-/usr/local/lib/android/sdk}}"
           APKSIGNER=$(find "$SDK_DIR/build-tools" -name apksigner | sort -V | tail -1)
           "$APKSIGNER" verify --verbose --print-certs app/build/outputs/apk/release/app-release.apk
+          "$APKSIGNER" verify --verbose --print-certs power/build/outputs/apk/release/power-release.apk
 
-      - name: Preparar artifact
+      - name: Preparar artifacts
         run: |
-          mkdir -p artifacts
-          cp app/build/outputs/apk/release/app-release.apk artifacts/SoneviewIR-1.0-release.apk
-          cp app/build/outputs/apk/debug/app-debug.apk artifacts/SoneviewIR-1.0-debug.apk
+          mkdir -p artifacts/ir artifacts/power
+          cp app/build/outputs/apk/release/app-release.apk artifacts/ir/SoneviewIR-1.0-release.apk
+          cp app/build/outputs/apk/debug/app-debug.apk artifacts/ir/SoneviewIR-1.0-debug.apk
+          cp power/build/outputs/apk/release/power-release.apk artifacts/power/SoneviewPower-1.0-release.apk
+          cp power/build/outputs/apk/debug/power-debug.apk artifacts/power/SoneviewPower-1.0-debug.apk
 
-      - name: Subir APK firmados como artifact
+      - name: Subir APK de SoneviewIR
         uses: actions/upload-artifact@v4
         with:
           name: SoneviewIR-APKs
-          path: artifacts/*.apk
+          path: artifacts/ir/*.apk
+          if-no-files-found: error
+          retention-days: 30
+
+      - name: Subir APK de Soneview Power
+        uses: actions/upload-artifact@v4
+        with:
+          name: SoneviewPower-APK
+          path: artifacts/power/*.apk
           if-no-files-found: error
           retention-days: 30

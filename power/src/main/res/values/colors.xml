@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="white">#FFFFFF</color>
+    <color name="power_dark">#06121F</color>
+    <color name="power_dark_2">#0B1F33</color>
+    <color name="power_teal">#0E7490</color>
+    <color name="power_teal_dark">#155E75</color>
+    <color name="power_teal_pressed">#0A4A5E</color>
+    <color name="power_amber">#F59E0B</color>
+    <color name="ic_launcher_background">#06121F</color>
+</resources>

@@ -16,3 +16,4 @@ dependencyResolutionManagement {
 
 rootProject.name = "SoneviewIR"
 include(":app")
+include(":power")

@@ -9,6 +9,19 @@ Aplicación Android nativa (Kotlin, sin dependencias externas) para controlar un
 - **Control remoto** con POWER, MUTE, volumen, canales, INPUT, MENU, EXIT, OK y D-pad.
 - **APK firmado** con una keystore estable incluida en el repositorio.
 
+## Soneview Power (app mínima)
+
+El repositorio incluye una segunda app independiente, pensada para el uso diario una vez
+conocido el código del televisor:
+
+- **Un único botón gigante** en el centro de la pantalla para encender y apagar el TV.
+- Código fijado al que funcionó: **Custom Code `0x04FB`**, comando Power **`0x08`**.
+- Mismo protocolo NEC a 38 kHz y mismo tipo de firma que SoneviewIR.
+- APK lista para instalar:
+  [**SoneviewPower-1.0-release.apk**](https://github.com/scrinr/SoneviewIR/releases/download/power-v1.0/SoneviewPower-1.0-release.apk)
+
+Paquete: `com.soneview.power`. Se puede instalar junto a SoneviewIR sin conflictos.
+
 ## Instalación del APK
 
 1. Descarga el artifact **SoneviewIR-APKs** desde la pestaña **Actions** de GitHub.
@@ -57,6 +70,8 @@ APKs generados:
 ```
 app/build/outputs/apk/debug/app-debug.apk
 app/build/outputs/apk/release/app-release.apk
+power/build/outputs/apk/debug/power-debug.apk
+power/build/outputs/apk/release/power-release.apk
 ```
 
 También puedes crear `local.properties` con:
@@ -68,12 +83,13 @@ sdk.dir=/ruta/a/Android/Sdk
 ### GitHub Actions
 
 `.github/workflows/build-apk.yml` compila en cada `push` (y manualmente con
-`workflow_dispatch`). Usa Java 17, verifica la firma del APK de release con `apksigner`
-y publica ambos APKs como artifact.
+`workflow_dispatch`). Usa Java 17, verifica la firma de ambos APK de release con
+`apksigner` y publica dos artifacts: **SoneviewIR-APKs** y **SoneviewPower-APK**.
 
 ## Firma
 
-La configuración de firma está en `app/build.gradle.kts` y lee `keystore.properties`:
+La configuración de firma está en `app/build.gradle.kts` y `power/build.gradle.kts`, y
+ambas leen `keystore.properties`:
 
 - Keystore: `keystore/soneviewir-release.jks`
 - Alias: `soneviewir`
@@ -93,9 +109,13 @@ app/src/main/java/com/soneview/ir/
 ├── CommandCatalog.kt     Custom Codes, comandos y mapa de botones
 └── NecProtocol.kt        Generador de tramas NEC (38 kHz)
 
-app/src/main/res/
+power/src/main/java/com/soneview/power/
+├── MainActivity.kt       Un botón central: POWER
+└── NecProtocol.kt        Trama NEC fija 0x04FB / 0x08
+
+app/src/main/res/ y power/src/main/res/
 ├── layout/activity_main.xml
-├── drawable/             Tarjetas, paneles y banners
+├── drawable/             Tarjetas, paneles, botón e iconos
 └── values/               Strings, colores y tema
 ```
 

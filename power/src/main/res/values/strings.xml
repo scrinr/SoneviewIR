@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Soneview Power</string>
+    <string name="button_power">POWER</string>
+    <string name="power_button_description">Encender o apagar el televisor Soneview LCD-4000</string>
+    <string name="no_ir_message">Este teléfono no tiene emisor infrarrojo.</string>
+    <string name="transmit_error">No se pudo enviar el comando IR: %1$s</string>
+</resources>
